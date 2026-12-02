@@ -273,12 +273,32 @@ Versioned filename patterns:
 | Retainability 5G003 | `dac_5g_radio_retainability_dashboard_<release>.json` |
 | Accessibility 5G002 | `dac_5g_radio_accessibility_dashboard_<release>.json` |
 
+Versioned **Grafana dashboard `uid`** (not the JSON filename): filenames keep Nokia
+`YYRn` casing (for example `*_26R2.json`). The top-level `"uid"` must be **all
+lowercase**. The **current** release keeps the short base id; **older kept** releases use
+`{base}-{release}` where `{release}` is the filename suffix lowercased (`26R2` →
+`26r2`).
+
+| KPI set | Base `uid` (current release) | Prior release example |
+|---|---|---|
+| System program | `radio5gsp` | `radio5gsp-26r2` |
+| Retainability | `radio5gret` | `radio5gret-26r2` |
+| Accessibility | `radio5gacc` | `radio5gacc-26r2` |
+
+Never use mixed-case release suffixes on `uid` (wrong: `radio5gsp-26R2`; correct:
+`radio5gsp-26r2`).
+
 **D1 — Add dashboards for the new release**
 
 1. Add or import the three KPI JSON files for the new current release under
    `MediatorSetup/grafana_data/dashboards/` (for example `*_26R3.json` when current is
-   `26R3`). Run Workflow B on new files if they still contain PDF **Reports** links.
-2. Under `# X.Y.Z`, add or extend `IMPROVEMENTS:` using this shape (replace the release
+   `26R3`). Set each file's top-level `"uid"` to the **base** id in the table above (no
+   release suffix). Run Workflow B on new files if they still contain PDF **Reports** links.
+2. When the new release replaces an on-disk “current” JSON, **rename `uid` on the two
+   still-kept prior files** for that KPI: change from the base id to `{base}-{release}`
+   with a **lowercase** release suffix (for example `radio5gsp` → `radio5gsp-26r2` on
+   `dac_5g_radio_system_program_dashboard_26R2.json`).
+3. Under `# X.Y.Z`, add or extend `IMPROVEMENTS:` using this shape (replace the release
    label):
 
 ```
@@ -391,9 +411,17 @@ Expect no matches. Every `*.json` dashboard should contain `"preload": false`.
 **Workflow D**
 1. New-release KPI files exist for the current label when D1 ran (for example
    `dac_5g_radio_*_dashboard_26R3.json` when current is `26R3`).
-2. `# X.Y.Z` contains the expected `IMPROVEMENTS` and `REMOVED` lines for the release
+2. Radio PM versioned dashboards use lowercase release suffixes on `uid` when present:
+
+```bash
+rg '"uid": "radio5g(sp|acc|ret)-\d{2}R[1-3]"' MediatorSetup/grafana_data/dashboards
+```
+
+Expect no matches. Current-release files use base ids only (`radio5gsp`, `radio5gacc`,
+`radio5gret`).
+3. `# X.Y.Z` contains the expected `IMPROVEMENTS` and `REMOVED` lines for the release
    labels that changed (for example added `26R3`, removed `25R3`).
-3. No versioned file remains outside the keep set (update `KEEP` in the check below):
+4. No versioned file remains outside the keep set (update `KEEP` in the check below):
 
 ```bash
 python - <<'PY'
