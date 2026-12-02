@@ -20,6 +20,7 @@ update the skill here first, then keep adapters in sync (see
 | Skill | File | Summary |
 |---|---|---|
 | Update OSSMediator (Open Source) | [`update-ossmediator-versions.md`](./update-ossmediator-versions.md) | Version pins (Go, Alpine, Grafana, OpenSearch) and MediatorSetup dashboard cleanup: PDF links, NQA/Performance Analysis removal, n−3 Radio PM pruning. |
+| Package OSSMediator | [`package-ossmediator.md`](./package-ossmediator.md) | Docker build, component zip packages, and `MediatorSetup/OSS_Package-<VERSION>.zip` assembly. |
 
 ## Adding a new skill
 1. Copy `../templates/skill-template.md` to `<verb-noun>.md` in this folder.
