@@ -77495,7 +77495,7 @@
   },
   "timezone": "browser",
   "title": "Nokia DAC Radio 5G PM KPI - Accessibility 5G002 (26R2)",
-  "uid": "radio5gacc",
+  "uid": "radio5gacc-26R2",
   "version": 3,
   "weekStart": ""
 }

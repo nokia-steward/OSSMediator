@@ -15,7 +15,7 @@ SECURITY UPDATE:
   * Updated base image to `alpine:3.24.4`.
 * MediatorSetup:
   * Updated OpenSearch version to `3.10.1`.
-  * Updated Grafana version to `13.1.11`.
+  * Updated Grafana version to `13.3.2`.
 
 # 4.6.4
 IMPROVEMENTS:

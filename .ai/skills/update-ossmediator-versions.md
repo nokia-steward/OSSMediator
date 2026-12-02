@@ -35,6 +35,9 @@ this skill.
 - "add radio pm dashboards for 26R3"
 - "ship new radio pm release dashboards"
 - "set dashboard preload to false"
+- "set preload to false in dashboards"
+- "set preload field to false in all dashboards"
+- "disable dashboard preload"
 
 Run only the workflow that matches the user's request. A release prep may run
 several workflows in one task when the user asks for all open-source dashboard
@@ -152,7 +155,7 @@ while bumping the toolchain.
 
 4. **Alpine:** set the **same** `<version>` on the final-stage `FROM alpine:<version>` in
    `OSSMediatorCollector/Dockerfile` and `ElasticsearchPlugin/Dockerfile`.
-5. Grafana: set `grafana/grafana:<version>` in `MediatorSetup/mediator_docker_startup.sh`. In `MediatorSetup/startup.sh` and `MediatorSetup/startup_without_elasticsearch.sh`, replace the package URLs with the official `dl.grafana.com` RPM and DEB for that version, including the build id in the filename. Take that build id from the published package URL. Leave `min_grafana_version` unchanged unless the user changes the minimum supported Grafana.
+5. Grafana: set `grafana/grafana:<version>` in `MediatorSetup/mediator_docker_startup.sh`. In `MediatorSetup/startup.sh` and `MediatorSetup/startup_without_elasticsearch.sh`, replace the package URLs with the official `dl.grafana.com` RPM and DEB for that version, including the build id in the filename. Take that build id from the published package URL. Set `min_grafana_version` in both startup scripts to the **same** version string as the shipped Grafana (for example `13.3.2` when the image and packages are `13.3.2`).
 6. OpenSearch: set `opensearchproject/opensearch:<version>` in `MediatorSetup/mediator_docker_startup.sh` and `MediatorSetup/startup.sh`. Set every datasource `version:` in `dac_oss_datasources.yaml` to that same version.
 7. In `CHANGELOG.md`, under `# X.Y.Z`, record changed pins in `SECURITY UPDATE`, grouped as `OSSMediator` for Go and Alpine and `MediatorSetup` for OpenSearch and Grafana. Create `# X.Y.Z` under the intro when that section is missing. Do **not** list individual `go.mod` dependency bumps there unless the user asks — updated `go.sum` files capture those changes.
 
