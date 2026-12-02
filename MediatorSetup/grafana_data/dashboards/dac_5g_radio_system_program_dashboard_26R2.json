@@ -102578,7 +102578,7 @@
   },
   "timezone": "browser",
   "title": "Nokia DAC Radio 5G PM KPI - System program (NRCell level) 5G001 (26R2)",
-  "uid": "radio5gsp",
+  "uid": "radio5gsp-26r2",
   "version": 3,
   "weekStart": ""
 }
